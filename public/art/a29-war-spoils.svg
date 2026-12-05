@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A29 战利</title><desc id="desc">世界熵卡牌 战利 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5f4a35"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#d0a075" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#d0a075" stroke-width="5">
+<path d="M300 96v150" />
+<path d="M300 96l-12 20h24z" fill="#d0a075"/>
+<path d="M270 246h60" stroke-width="4"/>
+<path d="M288 246v30h24v-30" fill="#d0a075" fill-opacity=".2"/>
+<path d="M232 150c-14 26-10 52 12 72M368 150c14 26 10 52-12 72" stroke-width="4"/>
+<path d="M226 168l14 4M230 194l14 2M370 168l-14 4M366 194l-14 2" stroke-width="3" opacity=".7"/>
+</g></svg>

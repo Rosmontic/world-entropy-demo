@@ -99,6 +99,24 @@ function App() {
   const canUsePilgrimage = Boolean(userTurn && userSignatureDef?.effect === 'cosmicPilgrimage'
     && userSignature?.faceUp && userSignature.chargesRemaining > 0 && !game.pilgrimageUsed.user)
   const retainTargets = game.hands.user.filter((card) => definition(card).trigger === '保留')
+  const pendingEffectChips = useMemo(() => {
+    const chips = []
+    for (const effect of game.delayedEffects || []) {
+      if (effect.round < game.round) continue
+      const who = effect.player === 'user' ? '你' : '对手'
+      const kind = effect.kind === 'surge' ? '充盈' : '透支'
+      const when = effect.round > game.round ? '·下回合' : ''
+      chips.push({
+        key: `${effect.player}-${effect.kind}-${effect.amount}-${effect.source}-${effect.round}`,
+        text: `${who}：${kind}${effect.amount}${when}（${effect.source}）`,
+        tone: effect.kind === 'surge' ? 'surge' : 'overdraw',
+      })
+    }
+    if (game.spoilsBuff?.user) chips.push({ key: 'spoils-user', text: '你：战利加持中（下一张打出的牌）', tone: 'buff' })
+    if (game.spoilsBuff?.ai) chips.push({ key: 'spoils-ai', text: '对手：战利加持中（下一张打出的牌）', tone: 'buff' })
+    if (game.victoryBonus?.round === game.round) chips.push({ key: 'victory-bonus', text: '决斗：本回合胜者胜点＋1', tone: 'bonus' })
+    return chips
+  }, [game.delayedEffects, game.spoilsBuff, game.victoryBonus, game.round])
 
   useEffect(() => {
     if (!started || game.phase !== 'play' || game.turn.player !== 'ai') return undefined
@@ -327,6 +345,12 @@ function App() {
               <div className="phase-callout"><i className={game.phase === 'play' ? 'pulse' : ''} />{phaseName(game)}</div>
             </div>
 
+            {pendingEffectChips.length > 0 && (
+              <div className="effect-strip">
+                {pendingEffectChips.map((chip) => <span key={chip.key} className={`effect-chip ${chip.tone}`}>{chip.text}</span>)}
+              </div>
+            )}
+
             <div className="signature-zones">
               <SignaturePanel title="你的署名" signature={userSignature} />
               <SignaturePanel title="对手署名" signature={game.mounts?.ai} />
@@ -393,7 +417,7 @@ function App() {
           <div className="deck-stats">
             <button className="deck-stat" onClick={() => setModal('deck')}><span>牌库</span><strong>{game.decks.user.length}</strong></button>
             <button className="deck-stat" onClick={() => setModal('discard')}><span>弃牌</span><strong>{game.discards.user.length}</strong></button>
-            <div><span>放逐</span><strong>{game.exiles.user.length}</strong></div>
+            <div><span>移除</span><strong>{game.exiles.user.length}</strong></div>
           </div>
           <div className="seed-current"><span>当前 seed</span><code>{game.seed}</code></div>
           <div className="log-list">
@@ -415,12 +439,12 @@ function App() {
             <div className="title-features"><span>公共主世界</span><i /> <span>暗牌显现</span><i /><span>署名机制</span></div>
             <button className="title-rules" onClick={() => setModal('rules')}>首次观测？阅读规则</button>
           </div>
-          <div className="title-footer"><span>DEMO BUILD 0.13</span><span>卡牌数据与图片资源独立维护</span></div>
+          <div className="title-footer"><span>DEMO BUILD 0.3.1</span><span>卡牌数据与图片资源独立维护</span></div>
         </div>
       )}
 
       {modal === 'deckSetup' && (
-        <Modal title="选择卡组与署名" eyebrow="DECK CONSTRUCTION · v0.13" wide onClose={() => setModal(null)}>
+        <Modal title="选择卡组与署名" eyebrow="DECK CONSTRUCTION · v0.3" wide onClose={() => setModal(null)}>
           <div className="seed-panel">
             <div className="seed-heading"><span className="eyebrow">RANDOM SEED</span><strong>随机种子</strong></div>
             <div className="seed-controls">
@@ -601,7 +625,8 @@ function App() {
       {game.phase === 'roundEnd' && game.roundResult && (
         <Modal title={resultTitle} eyebrow={`ROUND ${game.round} · RESOLVED`}>
           <div className="result-score"><div><span>你的分数</span><strong>{game.roundResult.userScore}</strong></div><i>：</i><div><span>对手分数</span><strong>{game.roundResult.aiScore}</strong></div></div>
-          <p className="result-description">{game.roundResult.winner === 'tie' ? `双方各获得 1 个胜点。若第 ${MAX_ROUNDS} 回合后仍不分胜负，本局为平局。` : '本回合胜者获得 1 个胜点。署名[取胜]效果已在结算最后处理。'}</p>
+          {game.roundResult.rewrite && <p className="result-rewrite">博弈改写取胜条件：里世界执黑 {game.roundResult.rewrite.black}／执白 {game.roundResult.rewrite.white}，{game.roundResult.rewrite.winner === 'user' ? '你' : '对手'}取胜。</p>}
+          <p className="result-description">{game.roundResult.winner === 'tie' ? `双方同分，均未获得胜点。若第 ${MAX_ROUNDS} 回合后仍不分胜负，本局为平局。` : `本回合胜者获得 ${game.roundResult.victoryPoints ?? 1} 个胜点。署名[取胜]效果已在结算最后处理。`}</p>
           <div className="equation-box">
             <span>完整计分算式</span>
             {game.roundResult.equationLines.map((line) => <code key={line}>{line}</code>)}
@@ -627,7 +652,7 @@ function App() {
       )}
 
       {modal === 'rules' && (
-        <Modal title="校订规则速查" eyebrow="HOW TO PLAY · v0.13" wide onClose={() => setModal(null)}>
+        <Modal title="校订规则速查" eyebrow="HOW TO PLAY · v0.3" wide onClose={() => setModal(null)}>
           <div className="rules-layout">
             <section><span className="rule-number">01</span><h3>目标</h3><p>最多 {MAX_ROUNDS} 回合。每回合高分者获得 1 胜点，同分各得 1 点；先达 5 且领先者胜，双方同达 5 后逐回合比较，第 {MAX_ROUNDS} 回合后仍平为平局。</p></section>
             <section><span className="rule-number">02</span><h3>署名</h3><p>开局先随机先后手，再秘密选择署名并同时公开。署名进入挂载区，公开可见，不参与四维计分；未选择时自动挂载「0-序言」。</p></section>
@@ -636,6 +661,7 @@ function App() {
             <section><span className="rule-number">05</span><h3>显现与光环</h3><p>每次暗转明都会触发 `[显现]`。署名光环先于常规卡牌光环判定与结算；暗牌挂载不生效，翻明后生效。</p></section>
             <section><span className="rule-number">06</span><h3>保留与结算</h3><p>先弃牌与保留，再结算胜负。校订记录保存代入实际数值的完整计分算式； `[取胜]` 在结算阶段最后触发。</p></section>
             <section><span className="rule-number">07</span><h3>随机</h3><p>洗牌、先后手、署名随机选项、维度、随机效果与结算随机共用 seed。可输入、复制或随机生成 seed，并查看最近 10 场记录。</p></section>
+            <section><span className="rule-number">08</span><h3>召集、打出与透支</h3><p>｛召集｝牌从手牌入场时，从牌库随机放置 1 张同类牌到己方空位（不连锁召集）。「打出」指从手牌主动放置。透支／充盈在结算时以 z＝充盈−透支 修正分数，最终分最低为 0。</p></section>
           </div>
           <div className="formula-box"><span>默认计分公式</span><code>先手＝Σ 主世界 ×（3号＋5号）</code><code>后手＝Σ 主世界 ×（2号＋4号＋6号）</code></div>
           <div className="rules-dims">{DIMENSIONS.map((dim) => <span key={dim.id} style={{ '--dim-color': dim.color }}><i />{dim.name}</span>)}</div>

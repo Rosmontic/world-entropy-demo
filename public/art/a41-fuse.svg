@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A41 引线</title><desc id="desc">世界熵卡牌 引线 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#63382b"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#dd8a5f" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#dd8a5f" stroke-width="5">
+<path d="M160 290c60 8 96-12 122-44s52-52 96-58" stroke-dasharray="14 10"/>
+<circle cx="160" cy="290" r="12" fill="#dd8a5f" fill-opacity=".25"/>
+<path d="M392 176l24-24M404 188l30-14M384 164l10-30M416 196l34 2" stroke-width="4"/>
+<circle cx="398" cy="182" r="10" fill="#dd8a5f"/>
+</g></svg>

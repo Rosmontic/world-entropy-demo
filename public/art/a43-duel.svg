@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A43 决斗</title><desc id="desc">世界熵卡牌 决斗 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5a3a42"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#d98a94" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#d98a94" stroke-width="5">
+<path d="M226 292L374 108M374 292L226 108"/>
+<path d="M374 108l-8 26M226 108l8 26" stroke-width="4"/>
+<path d="M238 280l24 10M362 280l-24 10" stroke-width="4"/>
+<path d="M300 168v44" stroke-width="3" opacity=".7"/>
+<circle cx="300" cy="200" r="8" fill="#d98a5f" opacity=".8"/>
+</g></svg>

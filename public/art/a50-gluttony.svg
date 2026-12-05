@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A50 饕餮</title><desc id="desc">世界熵卡牌 饕餮 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5e4a26"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#d8b25e" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#d8b25e" stroke-width="5">
+<path d="M190 150c30 60 70 90 110 90s80-30 110-90c-36 22-74 32-110 32s-74-10-110-32z" fill="#d8b25e" fill-opacity=".14"/>
+<path d="M216 168l16 26M258 182l10 30M300 186v32M342 182l-10 30M384 168l-16 26" stroke-width="4"/>
+<circle cx="252" cy="120" r="10" fill="#d8b25e" fill-opacity=".3"/>
+<circle cx="348" cy="120" r="10" fill="#d8b25e" fill-opacity=".3"/>
+<path d="M238 286c20 12 42 18 62 18s42-6 62-18" stroke-width="3" opacity=".6"/>
+</g></svg>

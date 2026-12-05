@@ -7,6 +7,7 @@ function artUrl(def) {
 export default function CardView({ card, faceUp = true, compact = false, selected = false, disabled = false, onClick, className = '' }) {
   const def = definition(card)
   const interactive = Boolean(onClick)
+  const keywords = card.keywords || def.keywords
   return (
     <div
       className={`game-card ${compact ? 'compact' : ''} ${selected ? 'selected' : ''} ${disabled ? 'disabled' : ''} ${faceUp ? '' : 'face-down'} ${className}`}
@@ -44,7 +45,7 @@ export default function CardView({ card, faceUp = true, compact = false, selecte
           </div>
           {!compact && (
             <div className="card-rules">
-              {def.keywords.length > 0 && <div className="keyword-row">{def.keywords.map((word) => <span key={word}>｛{word}｝</span>)}</div>}
+              {keywords.length > 0 && <div className="keyword-row">{keywords.map((word) => <span key={word}>｛{word}｝</span>)}</div>}
               {card.triggerRemaining != null && <div className="trigger-count">显现剩余 {card.triggerRemaining}</div>}
               <p>{def.text}</p>
             </div>

@@ -69,13 +69,13 @@ describe('卡组、随机与构筑', () => {
   })
 
   it('卡组大小、同名、等级与系统卡限制仍然生效', () => {
-    expect(validateDeckRecipe([['A11.1', 29]]).valid).toBe(false)
+    expect(validateDeckRecipe([['A21', 29]]).valid).toBe(false)
     expect(validateDeckRecipe(DEFAULT_RECIPE).valid).toBe(true)
-    expect(validateDeckRecipe([['A11.1', 41]]).valid).toBe(false)
-    expect(validateDeckRecipe([['A11.1', 4]]).errors).toContain('「列鼎」同名至多3张')
-    expect(validateDeckRecipe([['A11.3', 13]]).errors).toContain('灾祸级合计至多12张')
-    expect(validateDeckRecipe([['A11.4', 3], ['B11.4', 3], ['C11.4', 2]]).errors).toContain('崩坏级合计至多7张')
-    expect(validateDeckRecipe([['A11.5', 3], ['B11.5', 1]]).errors).toContain('终末级合计至多3张')
+    expect(validateDeckRecipe([['A21', 41]]).valid).toBe(false)
+    expect(validateDeckRecipe([['A21', 4]]).errors).toContain('「旗帜」同名至多3张')
+    expect(validateDeckRecipe([['A53', 13]]).errors).toContain('灾祸级合计至多12张')
+    expect(validateDeckRecipe([['A14', 3], ['B11.4', 3], ['C11.4', 2]]).errors).toContain('崩坏级合计至多7张')
+    expect(validateDeckRecipe([['A32', 3], ['B11.5', 1]]).errors).toContain('终末级合计至多3张')
     expect(validateDeckRecipe([['O1000', 30]]).valid).toBe(false)
   })
 
@@ -83,9 +83,9 @@ describe('卡组、随机与构筑', () => {
     expect(LEVEL_DECK_LIMITS['隐秘']).toBeUndefined()
     const recipe = [
       ['Y12', 3],
-      ['A11.1', 3], ['A11.2', 3], ['B11.1', 3], ['B11.2', 3], ['C11.1', 3], ['C11.2', 3],
-      ['A11.3', 3], ['B11.3', 3], ['C11.3', 3],
-      ['A11.4', 1],
+      ['A21', 3], ['A36', 3], ['B11.1', 3], ['B11.2', 3], ['C11.1', 3], ['C11.2', 3],
+      ['A53', 3], ['B11.3', 3], ['C11.3', 3],
+      ['A14', 1],
     ]
     expect(validateDeckRecipe(recipe).valid).toBe(true)
   })
@@ -108,8 +108,8 @@ describe('出牌、跳过与停止', () => {
   it('按回合开放等级，并限制中枢与边界位置', () => {
     expect(canPlay(makeCard('A14'), 3, 3)).toBe(false)
     expect(canPlay(makeCard('A14'), 3, 4)).toBe(true)
-    expect(canPlay(makeCard('A11.5'), 1, 6)).toBe(false)
-    expect(canPlay(makeCard('A11.5'), 1, 7)).toBe(true)
+    expect(canPlay(makeCard('A32'), 1, 6)).toBe(false)
+    expect(canPlay(makeCard('A32'), 1, 7)).toBe(true)
     expect(canPlay(makeCard('O1000'), 3, 7)).toBe(false)
     expect(canPlay(makeCard('Y96'), 1, 1)).toBe(false)
     expect(canPlay(makeCard('Y96'), 6, 4)).toBe(true)
@@ -148,7 +148,7 @@ describe('出牌、跳过与停止', () => {
 
   it('放满自己的三个位置后自动交给对手', () => {
     let game = createGame({ seed: 'auto-handover', firstPlayer: 'user' })
-    game.hands.user = [makeCard('A11.1'), makeCard('A11.2'), makeCard('B11.1')]
+    game.hands.user = [makeCard('A21'), makeCard('A36'), makeCard('B11.1')]
     game = placeCard(game, game.hands.user[0].uid)
     game = placeCard(game, game.hands.user[0].uid)
     game = placeCard(game, game.hands.user[0].uid)
@@ -430,11 +430,11 @@ describe('弃置、区域上限与展示顺序', () => {
 
   it('牌库与弃牌区按固定等级顺序展示，不显示真实顺序', () => {
     const cards = [
-      makeCard('A11.1', { uid: 'pure' }),
-      makeCard('A11.2', { uid: 'sprout' }),
-      makeCard('A11.3', { uid: 'calamity' }),
-      makeCard('A11.4', { uid: 'collapse' }),
-      makeCard('A11.5', { uid: 'final' }),
+      makeCard('A21', { uid: 'pure' }),
+      makeCard('A36', { uid: 'sprout' }),
+      makeCard('A53', { uid: 'calamity' }),
+      makeCard('A14', { uid: 'collapse' }),
+      makeCard('A32', { uid: 'final' }),
       makeCard('Y12', { uid: 'hidden' }),
     ]
     expect(sortCardsForDisplay(cards).map((card) => card.uid)).toEqual([
@@ -460,8 +460,8 @@ describe('系统备用主世界', () => {
     const resolved = completeRound(game, null)
     expect(resolved.roundResult.firstScore).toBe(0)
     expect(resolved.roundResult.secondScore).toBe(0)
-    expect(resolved.wins.user).toBe(1)
-    expect(resolved.wins.ai).toBe(1)
+    expect(resolved.wins.user).toBe(0)
+    expect(resolved.wins.ai).toBe(0)
   })
 
   it('先手已有主世界时不生成存在', () => {

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A27 角逐</title><desc id="desc">世界熵卡牌 角逐 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#31554e"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#75b7ac" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#75b7ac" stroke-width="5">
+<path d="M150 250c80-70 150-70 220-20 30 22 60 26 90 10"/>
+<path d="M460 240l-24-4 14 22z" fill="#75b7ac"/>
+<path d="M150 250c60-30 110-34 160-16" opacity=".55" stroke-width="3"/>
+<circle cx="150" cy="250" r="10" fill="#75b7ac"/>
+<circle cx="410" cy="230" r="7" opacity=".7"/>
+</g></svg>

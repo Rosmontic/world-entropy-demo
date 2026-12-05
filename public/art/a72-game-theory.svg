@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A72 博弈</title><desc id="desc">世界熵卡牌 博弈 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#3a4a42"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#a8c4b4" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#a8c4b4" stroke-width="3">
+<path d="M220 110v170M280 110v170M340 110v170M400 110v170M190 140h240M190 200h240M190 260h240" opacity=".55"/>
+<circle cx="280" cy="140" r="17" fill="#10151a" stroke="#a8c4b4" stroke-width="3"/>
+<circle cx="340" cy="200" r="17" fill="#e8e4da" stroke="#a8c4b4" stroke-width="3"/>
+<circle cx="400" cy="260" r="17" fill="#10151a" stroke="#a8c4b4" stroke-width="3"/>
+<circle cx="220" cy="260" r="17" fill="#e8e4da" stroke="#a8c4b4" stroke-width="3"/>
+</g></svg>

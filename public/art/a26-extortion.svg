@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A26 勒索</title><desc id="desc">世界熵卡牌 勒索 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5d5230"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#d0b468" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#d0b468" stroke-width="5">
+<path d="M212 236c30-10 52-28 66-52l16 10c-12 28-36 50-66 62z" fill="#d0b468" fill-opacity=".16"/>
+<path d="M294 194c22-6 44-6 66 0" stroke-width="4"/>
+<circle cx="382" cy="216" r="30" fill="#d0b468" fill-opacity=".2"/>
+<path d="M382 198v36M368 210h28M368 222h28" stroke-width="3"/>
+<path d="M342 246l-18 30M422 246l18 30" stroke-width="3" opacity=".6"/>
+</g></svg>

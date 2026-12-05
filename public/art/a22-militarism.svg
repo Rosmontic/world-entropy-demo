@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A22 穷兵</title><desc id="desc">世界熵卡牌 穷兵 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#5f463c"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#c08a6a" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#c08a6a" stroke-width="5">
+<path d="M212 300L388 84M388 300L212 84"/>
+<path d="M388 84l-26 6 20 20zM212 84l26 6-20 20z" fill="#c08a6a"/>
+<path d="M300 132c-30 0-48 20-48 46v22h96v-22c0-26-18-46-48-46z" fill="#c08a6a" fill-opacity=".18"/>
+<path d="M252 200v14M348 200v14" stroke-width="3" opacity=".7"/>
+</g></svg>

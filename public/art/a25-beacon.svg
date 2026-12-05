@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A25 烽燧</title><desc id="desc">世界熵卡牌 烽燧 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#6e4a2c"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#e0a767" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#e0a767" stroke-width="5">
+<path d="M268 320l14-140h36l14 140z" fill="#e0a767" fill-opacity=".14"/>
+<path d="M258 320h84" stroke-width="4"/>
+<path d="M300 180c-16-20-4-34 0-48 4 14 16 28 0 48z" fill="#e0a767"/>
+<path d="M300 132c-10-14-2-24 0-34 2 10 10 20 0 34z" opacity=".75"/>
+<path d="M300 98c-7-10-1-17 0-24 1 7 7 14 0 24z" opacity=".5"/>
+</g></svg>

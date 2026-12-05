@@ -76,7 +76,7 @@ try {
   if (!(await customStart.isDisabled())) throw new Error('空卡组不应允许开始')
   await page.getByRole('button', { name: '按当前倾向随机填充' }).click()
   if (await customStart.isDisabled()) throw new Error('合法自建卡组应允许开始')
-  if (await page.locator('.builder-row').count() !== 25) throw new Error('构筑池应包含 25 张可用卡')
+  if (await page.locator('.builder-row').count() !== 41) throw new Error('构筑池应包含 41 张可用卡')
   await customStart.click()
   await page.getByRole('heading', { name: '选择你的署名' }).waitFor()
   await page.getByRole('button', { name: '秘密确认' }).click()
@@ -97,7 +97,7 @@ try {
 
   await page.getByRole('button', { name: /卡牌库/ }).click()
   const libraryCards = await page.locator('.library-grid .game-card').count()
-  if (libraryCards !== 26) throw new Error(`卡牌库应为 26 张，实际 ${libraryCards}`)
+  if (libraryCards !== 44) throw new Error(`卡牌库应为 44 张，实际 ${libraryCards}`)
   await page.getByRole('textbox', { name: '搜索卡牌' }).fill('镜子')
   if (await page.locator('.library-grid .game-card').count() !== 1) throw new Error('卡牌搜索未正确过滤')
   await page.getByRole('button', { name: '关闭' }).click()

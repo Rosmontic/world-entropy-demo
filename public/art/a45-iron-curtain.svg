@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A45 铁幕</title><desc id="desc">世界熵卡牌 铁幕 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#41454e"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#9aa2b0" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#9aa2b0" stroke-width="5">
+<path d="M210 92v224M390 92v224" stroke-width="4"/>
+<path d="M210 92h180v224H210z" fill="#9aa2b0" fill-opacity=".1"/>
+<path d="M240 92v224M270 92v224M300 92v224M330 92v224M360 92v224" stroke-width="2" opacity=".55"/>
+<path d="M210 152h180M210 212h180M210 272h180" stroke-width="2" opacity=".4"/>
+<path d="M300 60v32" stroke-width="4"/><circle cx="300" cy="52" r="6" fill="#9aa2b0"/>
+</g></svg>

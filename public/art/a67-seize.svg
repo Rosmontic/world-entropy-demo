@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A67 攫夺</title><desc id="desc">世界熵卡牌 攫夺 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#4c3a5e"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#ab90cc" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#ab90cc" stroke-width="5">
+<path d="M300 300V196" stroke-width="4"/>
+<path d="M300 196c-26 0-42-18-42-40 10 6 18 8 26 6-8-16-4-34 8-46 4 10 10 16 18 18 8-14 22-22 38-22-4 12-4 22 2 32 12 4 20 14 22 28-8-2-16-2-24 2 6 14 2 30-10 40z" fill="#ab90cc" fill-opacity=".16"/>
+<rect x="272" y="120" width="56" height="40" rx="6" fill="#ab90cc" fill-opacity=".22" transform="rotate(-8 300 140)"/>
+</g></svg>

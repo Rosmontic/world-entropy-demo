@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "language": "zh-CN",
   "signatures": [
     {
@@ -30,8 +30,18 @@
       "trigger": "取胜",
       "effect": "warVictory",
       "charges": null,
-      "text": "[取胜] 随机使你的牌库中至多4张卡牌荒芜永久+2。",
+      "text": "[取胜] 随机使你的牌库中至多4张牌荒芜、厄孳永久+1。",
       "flavor": "兵戈扰攘"
+    },
+    {
+      "id": "A2",
+      "name": "革命",
+      "series": "A",
+      "trigger": "挂载",
+      "effect": "revolution",
+      "charges": null,
+      "text": "[挂载] 随机使你的牌库中至多8张{边界}牌获得{召集}。",
+      "flavor": "不是，并不是战争/也没有应征的穷人"
     },
     {
       "id": "B3",

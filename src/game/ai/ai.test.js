@@ -136,21 +136,21 @@ describe('AI-00：配置、随机数与状态副本', () => {
 
 describe('AI-01：合法动作与分配枚举', () => {
   it('01-1 第1回合等级过滤', () => {
-    const pure = makeCard('A11.1', { owner: 'ai' })
+    const pure = makeCard('A21', { owner: 'ai' })
     const collapse = makeCard('A14', { owner: 'ai' })
-    const final = makeCard('A11.5', { owner: 'ai' })
+    const final = makeCard('A32', { owner: 'ai' })
     const state = minimalState({ actor: 'ai', firstPlayer: 'user', hand: [pure, collapse, final] })
     expect(getLegalCards(state, 'ai').map((card) => card.uid)).toEqual([pure.uid])
   })
 
   it('01-2 用尽型 5 张合法牌得到 60 个分配', () => {
-    const hand = ['A11.1', 'B11.1', 'C11.1', 'O11', 'Y12'].map((id, index) => makeCard(id, { owner: 'ai', uid: `legal-${index}` }))
+    const hand = ['A21', 'B11.1', 'C11.1', 'O11', 'Y12'].map((id, index) => makeCard(id, { owner: 'ai', uid: `legal-${index}` }))
     const state = minimalState({ actor: 'ai', firstPlayer: 'user', hand })
     expect(enumerateAssignments(state, 'ai', false)).toHaveLength(60)
   })
 
   it('01-3 非用尽型按工程上限得到 120 个候选并覆盖 0～3 张放置', () => {
-    const hand = ['A11.1', 'B11.1', 'C11.1', 'O11', 'Y12'].map((id, index) => makeCard(id, { owner: 'ai', uid: `empty-${index}` }))
+    const hand = ['A21', 'B11.1', 'C11.1', 'O11', 'Y12'].map((id, index) => makeCard(id, { owner: 'ai', uid: `empty-${index}` }))
     const state = minimalState({ actor: 'ai', firstPlayer: 'user', hand })
     const assignments = enumerateAssignments(state, 'ai', true)
     expect(assignments).toHaveLength(120)
@@ -162,7 +162,7 @@ describe('AI-01：合法动作与分配枚举', () => {
 
 describe('AI-02：入门阶', () => {
   it('02-1 有牌可用时用尽放置', () => {
-    const hand = ['A11.1', 'B11.1', 'C11.1'].map((id, index) => makeCard(id, { owner: 'ai', uid: `beginner-${index}` }))
+    const hand = ['A21', 'B11.1', 'C11.1'].map((id, index) => makeCard(id, { owner: 'ai', uid: `beginner-${index}` }))
     const state = minimalState({ actor: 'ai', firstPlayer: 'user', hand })
     const action = BeginnerPolicy(state, 'ai', AIConfig, createAIRng('beginner-test'))
     expect(Object.keys(action.assignments)).toHaveLength(3)
@@ -170,7 +170,7 @@ describe('AI-02：入门阶', () => {
   })
 
   it('02-2 入门阶保留恒为 null', () => {
-    const hand = [makeCard('A11.1', { owner: 'ai' })]
+    const hand = [makeCard('A21', { owner: 'ai' })]
     const state = minimalState({ actor: 'ai', firstPlayer: 'user', hand })
     expect(BeginnerPolicy(state, 'ai', AIConfig, createAIRng('keep')).keepPlan).toBeNull()
   })
@@ -183,7 +183,7 @@ describe('AI-02：入门阶', () => {
   })
 
   it('02-4 同一种子出牌可复现', () => {
-    const hand = ['A11.1', 'B11.1', 'C11.1', 'O11', 'Y12'].map((id, index) => makeCard(id, { owner: 'ai', uid: `seed-${index}` }))
+    const hand = ['A21', 'B11.1', 'C11.1', 'O11', 'Y12'].map((id, index) => makeCard(id, { owner: 'ai', uid: `seed-${index}` }))
     const state = minimalState({ actor: 'ai', firstPlayer: 'user', hand })
     const first = BeginnerPolicy(state, 'ai', AIConfig, createAIRng('same-seed'))
     const second = BeginnerPolicy(state, 'ai', AIConfig, createAIRng('same-seed'))
@@ -269,28 +269,28 @@ describe('AI-04：常规阶分支与保留', () => {
   })
 
   it('04-3 保留优先下回合合法而不是高总和', () => {
-    const illegal = makeCard('A11.5', { owner: 'ai', uid: 'illegal', stats: { chaos: 6, barren: 6, disqualification: 6, calamity: 6 } })
-    const legal = makeCard('A11.1', { owner: 'ai', uid: 'legal', stats: { chaos: 2, barren: 2, disqualification: 3, calamity: 3 } })
+    const illegal = makeCard('A32', { owner: 'ai', uid: 'illegal', stats: { chaos: 6, barren: 6, disqualification: 6, calamity: 6 } })
+    const legal = makeCard('A21', { owner: 'ai', uid: 'legal', stats: { chaos: 2, barren: 2, disqualification: 3, calamity: 3 } })
     expect(chooseKeepByPriority([illegal, legal], 4)?.uid).toBe('legal')
   })
 
   it('04-4 同级先比四维总和，再比层级', () => {
-    const pure = makeCard('A11.1', { owner: 'ai', uid: 'pure', stats: { chaos: 1, barren: 1, disqualification: 1, calamity: 1 } })
-    const sprout = makeCard('A11.2', { owner: 'ai', uid: 'sprout', stats: { chaos: 1, barren: 1, disqualification: 1, calamity: 1 } })
+    const pure = makeCard('A21', { owner: 'ai', uid: 'pure', stats: { chaos: 1, barren: 1, disqualification: 1, calamity: 1 } })
+    const sprout = makeCard('A36', { owner: 'ai', uid: 'sprout', stats: { chaos: 1, barren: 1, disqualification: 1, calamity: 1 } })
     expect(chooseKeepByPriority([pure, sprout], 1)?.uid).toBe('sprout')
   })
 })
 
 describe('AI-05：困难阶候选与透视视图', () => {
   it('05-1 复用非用尽枚举且候选为 120', () => {
-    const hand = ['A11.1', 'B11.1', 'C11.1', 'O11', 'Y12'].map((id, index) => makeCard(id, { owner: 'ai', uid: `hard-${index}` }))
+    const hand = ['A21', 'B11.1', 'C11.1', 'O11', 'Y12'].map((id, index) => makeCard(id, { owner: 'ai', uid: `hard-${index}` }))
     const state = minimalState({ actor: 'ai', firstPlayer: 'user', hand })
     expect(getHardCandidateActions(state, 'ai')).toHaveLength(120)
   })
 
   it('05-2 先手视图只包含真人当前手牌', () => {
     const humanCard = makeCard('O11', { owner: 'user' })
-    const state = minimalState({ actor: 'ai', firstPlayer: 'ai', hand: [makeCard('A11.1', { owner: 'ai' })] })
+    const state = minimalState({ actor: 'ai', firstPlayer: 'ai', hand: [makeCard('A21', { owner: 'ai' })] })
     state.hands.user.push(humanCard)
     const view = getHardInformationView(state, 'ai')
     expect(view.opponentHand.map((card) => card.uid)).toEqual([humanCard.uid])
@@ -341,7 +341,7 @@ describe('AI-06：终局与估值接口', () => {
 
 describe('AI-07：真人响应期望 x', () => {
   it('07-1 按 0.2/0.8 概率加权得到 0.8', () => {
-    const aiCard = makeCard('A11.1', { owner: 'ai' })
+    const aiCard = makeCard('A21', { owner: 'ai' })
     const state = minimalState({ actor: 'ai', firstPlayer: 'ai', hand: [aiCard] })
     const humanModel = {
       predictResponses: () => [
@@ -357,7 +357,7 @@ describe('AI-07：真人响应期望 x', () => {
   })
 
   it('07-2 真人响应概率必须归一化且非负', () => {
-    const aiCard = makeCard('A11.1', { owner: 'ai' })
+    const aiCard = makeCard('A21', { owner: 'ai' })
     const state = minimalState({ actor: 'ai', firstPlayer: 'ai', hand: [aiCard] })
     const badModel = {
       predictResponses: () => [
@@ -402,8 +402,8 @@ describe('AI-08：a 分支与资源成本', () => {
   })
 
   it('08-4 资源成本按层级、属性、放置数比较', () => {
-    const low = makeCard('A11.1', { owner: 'ai', uid: 'cost-low', stats: { chaos: 1, barren: 0, disqualification: 0, calamity: 0 } })
-    const high = makeCard('A11.2', { owner: 'ai', uid: 'cost-high', stats: { chaos: 1, barren: 0, disqualification: 0, calamity: 0 } })
+    const low = makeCard('A21', { owner: 'ai', uid: 'cost-low', stats: { chaos: 1, barren: 0, disqualification: 0, calamity: 0 } })
+    const high = makeCard('A36', { owner: 'ai', uid: 'cost-high', stats: { chaos: 1, barren: 0, disqualification: 0, calamity: 0 } })
     const costState = minimalState({ actor: 'ai', firstPlayer: 'user', hand: [low, high] })
     expect(compareResourceCost({ assignments: { 2: low.uid } }, { assignments: { 2: high.uid } }, costState))
       .toBeLessThan(0)
@@ -414,7 +414,7 @@ describe('AI-08：a 分支与资源成本', () => {
 
 describe('AI-09：时间预算与回退', () => {
   it('09-1 估值器首次超时返回常规阶动作并保留只读状态', () => {
-    const hand = ['A11.1', 'B11.1', 'C11.1'].map((id, index) => makeCard(id, { owner: 'ai', uid: `timeout-${index}` }))
+    const hand = ['A21', 'B11.1', 'C11.1'].map((id, index) => makeCard(id, { owner: 'ai', uid: `timeout-${index}` }))
     const state = minimalState({ actor: 'ai', firstPlayer: 'ai', hand })
     const before = JSON.stringify(state)
     const result = HardPolicy(state, 'ai', AIConfig, createAIRng('timeout'), {

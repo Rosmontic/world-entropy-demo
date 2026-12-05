@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A11 解放</title><desc id="desc">世界熵卡牌 解放 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#7a5a2e"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#e0c070" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#e0c070" stroke-width="5">
+<ellipse cx="238" cy="190" rx="34" ry="22" transform="rotate(-24 238 190)"/>
+<ellipse cx="366" cy="182" rx="34" ry="22" transform="rotate(-24 366 182)"/>
+<path d="M272 178l24-10M300 168l28-8" stroke-width="4"/>
+<path d="M300 120v-34M268 128l-20-26M332 128l20-26M300 260v30M264 246l-24 24M336 246l24 24" stroke-width="3" opacity=".7"/>
+</g></svg>

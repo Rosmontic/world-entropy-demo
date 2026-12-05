@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A32 巨擘</title><desc id="desc">世界熵卡牌 巨擘 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#3d4c66"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#8fa8cc" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#8fa8cc" stroke-width="5">
+<path d="M252 320V190c0-40 22-64 48-64s48 24 48 64v130" fill="#8fa8cc" fill-opacity=".14"/>
+<circle cx="300" cy="104" r="24" fill="#8fa8cc" fill-opacity=".2"/>
+<path d="M252 220l-44 34M348 220l44 34" stroke-width="4"/>
+<path d="M208 320h184" stroke-width="4" opacity=".6"/>
+<path d="M178 320v-40M422 320v-40" stroke-width="3" opacity=".5"/>
+</g></svg>

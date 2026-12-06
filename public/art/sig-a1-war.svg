@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">A1 战争（署名）</title><desc id="desc">世界熵署名牌 战争 的原创抽象矢量卡图</desc>
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#63302a"/><stop offset="1" stop-color="#090d11"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="600" height="380" rx="18" fill="url(#bg)"/><path d="M24 45V24h21M555 24h21v21M24 335v21h21M555 356h21v-21" fill="none" stroke="#d4705c" stroke-opacity=".35"/>
+<g filter="url(#glow)" fill="none" stroke="#d4705c" stroke-width="5">
+<path d="M226 310L386 90M374 310L214 90"/>
+<path d="M386 90l-30 4 22 24zM214 90l30 4-22 24z" fill="#d4705c"/>
+<path d="M300 150c-14-18-4-30 0-42 4 12 14 24 0 42z" fill="#d4705c"/>
+<path d="M300 150v66" stroke-width="4"/>
+<path d="M262 216h76" stroke-width="4" opacity=".7"/>
+<path d="M240 310h120" stroke-width="4" opacity=".5"/>
+</g></svg>

@@ -565,6 +565,7 @@ export function createGame({
     spoilsBuff: { user: null, ai: null },
     victoryBonus: null,
     chainDepth: 0,
+    zoneVisibility: { opponentZones: false },
   }
   addLog(state, `第1回合由${chosenFirstPlayer === 'user' ? '你' : '对手'}先手。`, 'important')
   if (signaturePhase) {

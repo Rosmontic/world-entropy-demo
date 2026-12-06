@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
-import CardView from './components/CardView'
+import CardView, { CardDetailContent } from './components/CardView'
+import SignatureCard from './components/SignatureCard'
 import {
   CARD_LIST, CARD_COPY_LIMIT, DECK_MAX_SIZE, DIMENSIONS, LEVEL_DECK_LIMITS,
   MAX_ROUNDS, PLAYABLE_CARD_LIST, SERIES_OPTIONS, SIGNATURE_LIST, SIGNATURE_MAP,
@@ -37,17 +38,6 @@ function Modal({ title, eyebrow, children, onClose, wide = false }) {
   )
 }
 
-function SignaturePanel({ title, signature }) {
-  return (
-    <div className={`signature-panel ${signature?.faceUp ? 'revealed' : 'covered'}`}>
-      <span>{title}</span>
-      <strong>{signature ? signatureLabel(signature) : '0-序言'}</strong>
-      <p>{signature ? signatureText(signature) : SIGNATURE_MAP['0'].text}</p>
-      {signature && !signature.faceUp && <small>暗牌挂载，尚未生效</small>}
-    </div>
-  )
-}
-
 function countsFromRecipe(recipe) {
   const counts = Object.fromEntries(PLAYABLE_CARD_LIST.map((card) => [card.id, 0]))
   for (const [id, count] of recipe) counts[id] = count
@@ -79,6 +69,11 @@ function App() {
   const [selectedSignature, setSelectedSignature] = useState(null)
   const [signatureConfirmed, setSignatureConfirmed] = useState(false)
   const [pilgrimageModal, setPilgrimageModal] = useState(false)
+  const [detailCard, setDetailCard] = useState(null)
+  const [hoverDetail, setHoverDetail] = useState(null)
+  const [signatureDetail, setSignatureDetail] = useState(null)
+  const [stateViewOpen, setStateViewOpen] = useState(false)
+  const [zoneHint, setZoneHint] = useState(false)
 
   const userTurn = started && game.phase === 'play' && game.turn.player === 'user'
   const activeSlot = currentSlot(game)
@@ -99,6 +94,28 @@ function App() {
   const canUsePilgrimage = Boolean(userTurn && userSignatureDef?.effect === 'cosmicPilgrimage'
     && userSignature?.faceUp && userSignature.chargesRemaining > 0 && !game.pilgrimageUsed.user)
   const retainTargets = game.hands.user.filter((card) => definition(card).trigger === '保留')
+  const removedUserAll = useMemo(
+    () => [...game.exiles.user, ...game.removedCards.user],
+    [game.exiles.user, game.removedCards.user],
+  )
+  const removedSignatures = useMemo(
+    () => removedUserAll.filter((card) => !card.cardId && SIGNATURE_MAP[card.id]),
+    [removedUserAll],
+  )
+  const removedCardsRegular = useMemo(
+    () => removedUserAll.filter((card) => card.cardId),
+    [removedUserAll],
+  )
+  const filteredSignatures = useMemo(() => SIGNATURE_LIST.filter((signature) => {
+    const query = search.trim().toLowerCase()
+    return !query || `${signature.id}${signature.name}${signature.text}`.toLowerCase().includes(query)
+  }), [search])
+  const showCardDetail = (card) => setDetailCard(card)
+  const showHoverDetail = (card, position) => setHoverDetail(card ? { card, ...position } : null)
+  const showZoneHint = () => {
+    setZoneHint(true)
+    window.setTimeout(() => setZoneHint(false), 1600)
+  }
   const pendingEffectChips = useMemo(() => {
     const chips = []
     for (const effect of game.delayedEffects || []) {
@@ -351,9 +368,26 @@ function App() {
               </div>
             )}
 
-            <div className="signature-zones">
-              <SignaturePanel title="你的署名" signature={userSignature} />
-              <SignaturePanel title="对手署名" signature={game.mounts?.ai} />
+            <div className="mount-zones">
+              <div className="mount-zone">
+                <div className="mount-zone-head">
+                  <span>你的挂载区</span>
+                  {userSignatureDef?.effect === 'cosmicPilgrimage' && (
+                    <button className="secondary-button pilgrimage-button" disabled={!canUsePilgrimage} onClick={() => setPilgrimageModal(true)}>
+                      巡礼{userSignature?.chargesRemaining != null ? `（剩${userSignature.chargesRemaining}）` : ''}
+                    </button>
+                  )}
+                </div>
+                {userSignature
+                  ? <SignatureCard signature={userSignature} onClick={() => setSignatureDetail(userSignature)} />
+                  : <div className="mount-empty">未挂载署名</div>}
+              </div>
+              <div className="mount-zone opponent">
+                <div className="mount-zone-head"><span>对手挂载区</span></div>
+                {game.mounts?.ai
+                  ? <SignatureCard signature={game.mounts.ai} onClick={() => setSignatureDetail(game.mounts.ai)} />
+                  : <div className="mount-empty">未挂载署名</div>}
+              </div>
             </div>
 
             <div className="board-head">
@@ -375,7 +409,7 @@ function App() {
                     <div className="slot-label"><span>{String(slot).padStart(2, '0')}</span><small>{slot === 1 ? '主世界' : '里世界'}</small></div>
                     {card ? (
                       <>
-                        <CardView card={card} compact faceUp={card.faceUp || card.owner === 'user'} />
+                        <CardView card={card} compact faceUp={card.faceUp || card.owner === 'user'} activeDimensions={game.dimensions} />
                         {!card.faceUp && <span className="covered-tag">已盖放</span>}
                       </>
                     ) : (
@@ -394,7 +428,6 @@ function App() {
                 <span className="eyebrow">{userTurn ? 'YOUR OBSERVATION' : 'OPPOSING OBSERVER'}</span>
                 <strong>{game.phase === 'signature' ? '双方正在秘密选择署名' : game.phase === 'reveal' ? '世界正在逐张显现' : game.phase === 'play' ? (userTurn ? `请选择卡牌，放入 ${activeSlot ?? '—'} 号位` : '对手正在植入世界……') : phaseName(game)}</strong>
               </div>
-              <button className="secondary-button pilgrimage-button" disabled={!canUsePilgrimage} onClick={() => setPilgrimageModal(true)}>巡礼</button>
               <button className="secondary-button" disabled={!userTurn || !activeSlot} onClick={() => setGame((previous) => skipSlot(previous))}>跳过此位（可返回）</button>
               <button className="secondary-button" disabled={!userTurn} onClick={() => setGame((previous) => stopTurn(previous))}>停止出牌（放弃剩余位置）</button>
             </div>
@@ -405,7 +438,7 @@ function App() {
             <div className="hand-row">
               {game.hands.user.map((card) => {
                 const legal = userTurn && canPlay(card, activeSlot, game.round)
-                return <CardView key={card.uid} card={card} selected={selected === card.uid} disabled={!userTurn} className={!legal && userTurn ? 'illegal' : ''} onClick={() => setSelected(selected === card.uid ? null : card.uid)} />
+                return <CardView key={card.uid} card={card} selected={selected === card.uid} disabled={!userTurn} className={!legal && userTurn ? 'illegal' : ''} onClick={() => setSelected(selected === card.uid ? null : card.uid)} onShowDetail={showCardDetail} onHoverDetail={showHoverDetail} activeDimensions={game.dimensions} />
               })}
               {!game.hands.user.length && <div className="empty-hand">{game.phase === 'signature' ? '完成署名后将抽取起手牌。' : '手牌已空。你可以跳过当前位置或停止出牌。'}</div>}
             </div>
@@ -415,10 +448,18 @@ function App() {
         <aside className={`observer-log ${logOpen ? 'open' : ''}`}>
           <div className="log-header"><div><span className="eyebrow">OBSERVATION LOG</span><h2>校订记录</h2></div><span className="live-dot">LIVE</span></div>
           <div className="deck-stats">
-            <button className="deck-stat" onClick={() => setModal('deck')}><span>牌库</span><strong>{game.decks.user.length}</strong></button>
-            <button className="deck-stat" onClick={() => setModal('discard')}><span>弃牌</span><strong>{game.discards.user.length}</strong></button>
-            <div><span>移除</span><strong>{game.exiles.user.length}</strong></div>
+            <span className="zone-owner">你的区域</span>
+            <button className="deck-stat own" onClick={() => setModal('deck')}><span>牌库</span><strong>{game.decks.user.length}</strong></button>
+            <button className="deck-stat own" onClick={() => setModal('discard')}><span>弃牌</span><strong>{game.discards.user.length}</strong></button>
+            <button className="deck-stat own" onClick={() => setModal('removed')}><span>移除</span><strong>{removedUserAll.length}</strong></button>
           </div>
+          <div className="deck-stats opponent">
+            <span className="zone-owner">对手区域</span>
+            <button className="deck-stat opponent" onClick={showZoneHint}><span>牌库</span><strong>{game.decks.ai.length}</strong></button>
+            <button className="deck-stat opponent" onClick={showZoneHint}><span>弃牌</span><strong>{game.discards.ai.length}</strong></button>
+            <button className="deck-stat opponent" onClick={showZoneHint}><span>移除</span><strong>{game.exiles.ai.length + game.removedCards.ai.length}</strong></button>
+          </div>
+          {zoneHint && <p className="zone-hint">默认无法查看对手的区域内容，除非有特殊效果。</p>}
           <div className="seed-current"><span>当前 seed</span><code>{game.seed}</code></div>
           <div className="log-list">
             {game.logs.map((log) => <div key={log.id} className={`log-item log-${log.type}`}><span>R{log.round}</span><p>{log.text}</p></div>)}
@@ -439,7 +480,7 @@ function App() {
             <div className="title-features"><span>公共主世界</span><i /> <span>暗牌显现</span><i /><span>署名机制</span></div>
             <button className="title-rules" onClick={() => setModal('rules')}>首次观测？阅读规则</button>
           </div>
-          <div className="title-footer"><span>DEMO BUILD 0.3.1</span><span>卡牌数据与图片资源独立维护</span></div>
+          <div className="title-footer"><span>DEMO BUILD 0.3.2</span><span>卡牌数据与图片资源独立维护</span></div>
         </div>
       )}
 
@@ -598,7 +639,7 @@ function App() {
       {modal === 'deck' && (
         <Modal title={`你的牌库（${game.decks.user.length}）`} eyebrow="YOUR DECK · SORTED" wide onClose={() => setModal(null)}>
           {displayDeck.length ? (
-            <div className="library-grid zone-grid">{displayDeck.map((card) => <CardView key={card.uid} card={card} faceUp />)}</div>
+            <div className="library-grid zone-grid">{displayDeck.map((card) => <CardView key={card.uid} card={card} faceUp onShowDetail={showCardDetail} onHoverDetail={showHoverDetail} />)}</div>
           ) : <p className="zone-empty">牌库为空。弃牌区会在下一次抽牌时洗回牌库。</p>}
         </Modal>
       )}
@@ -606,8 +647,29 @@ function App() {
       {modal === 'discard' && (
         <Modal title={`你的弃牌区（${game.discards.user.length}）`} eyebrow="YOUR DISCARD · SORTED" wide onClose={() => setModal(null)}>
           {displayDiscard.length ? (
-            <div className="library-grid zone-grid">{displayDiscard.map((card) => <CardView key={card.uid} card={card} faceUp />)}</div>
+            <div className="library-grid zone-grid">{displayDiscard.map((card) => <CardView key={card.uid} card={card} faceUp onShowDetail={showCardDetail} onHoverDetail={showHoverDetail} />)}</div>
           ) : <p className="zone-empty">弃牌区为空。</p>}
+        </Modal>
+      )}
+
+      {modal === 'removed' && (
+        <Modal title={`你的移除区（${removedUserAll.length}）`} eyebrow="YOUR REMOVED · SEPARATED" wide onClose={() => setModal(null)}>
+          {removedUserAll.length ? (
+            <>
+              {removedSignatures.length > 0 && (
+                <div className="library-group">
+                  <h3 className="library-group-title">署名牌（{removedSignatures.length}）</h3>
+                  <div className="library-grid signature-grid">{removedSignatures.map((signature) => <SignatureCard key={signature.uid} signature={signature} onClick={() => setSignatureDetail(signature)} />)}</div>
+                </div>
+              )}
+              {removedCardsRegular.length > 0 && (
+                <div className="library-group">
+                  <h3 className="library-group-title">校订牌（{removedCardsRegular.length}）</h3>
+                  <div className="library-grid">{removedCardsRegular.map((card) => <CardView key={card.uid} card={card} faceUp onShowDetail={showCardDetail} onHoverDetail={showHoverDetail} />)}</div>
+                </div>
+              )}
+            </>
+          ) : <p className="zone-empty">移除区为空。被移除的卡牌不进入任何区域、本局内不再参与任何流程。</p>}
         </Modal>
       )}
 
@@ -615,10 +677,13 @@ function App() {
         <Modal title="保留一段尚未消失的可能" eyebrow={`ROUND ${game.round} · RETAIN BEFORE SCORE`} wide>
           <p className="modal-intro">先完成弃牌与保留，再结算本回合分数。选择至多 1 张手牌保留，其余手牌将触发相应区域规则。</p>
           <div className="retain-grid">
-            {game.hands.user.map((card) => <CardView key={card.uid} card={card} selected={retainUid === card.uid} onClick={() => setRetainUid(retainUid === card.uid ? null : card.uid)} />)}
+            {game.hands.user.map((card) => <CardView key={card.uid} card={card} selected={retainUid === card.uid} onClick={() => setRetainUid(retainUid === card.uid ? null : card.uid)} onShowDetail={showCardDetail} onHoverDetail={showHoverDetail} activeDimensions={game.dimensions} />)}
             {!game.hands.user.length && <p>没有可保留的手牌。</p>}
           </div>
-          <button className="primary-button full-button" onClick={() => { setGame((previous) => completeRound(previous, retainUid, aiKeepUid)); setRetainUid(null); setAiKeepUid(null) }}>完成保留并结算</button>
+          <div className="modal-actions">
+            <button className="primary-button full-button" onClick={() => { setGame((previous) => completeRound(previous, retainUid, aiKeepUid)); setRetainUid(null); setAiKeepUid(null) }}>完成保留并结算</button>
+            <button className="secondary-button" onClick={() => setStateViewOpen(true)}>查看当前状态</button>
+          </div>
         </Modal>
       )}
 
@@ -631,7 +696,10 @@ function App() {
             <span>完整计分算式</span>
             {game.roundResult.equationLines.map((line) => <code key={line}>{line}</code>)}
           </div>
-          <button className="primary-button full-button" onClick={() => { setAiKeepUid(null); setGame((previous) => beginNextRound(previous)) }}>进入下一回合</button>
+          <div className="modal-actions">
+            <button className="primary-button full-button" onClick={() => { setAiKeepUid(null); setGame((previous) => beginNextRound(previous)) }}>进入下一回合</button>
+            <button className="secondary-button" onClick={() => setStateViewOpen(true)}>查看当前状态</button>
+          </div>
         </Modal>
       )}
 
@@ -647,14 +715,21 @@ function App() {
         <Modal title="灾厄卡牌库" eyebrow="INDEPENDENT CARD DATABASE" wide onClose={() => setModal(null)}>
           <div className="library-tools"><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="检索编号、名称或效果……" aria-label="搜索卡牌" /><a href="https://github.com/Rosmontic/world-entropy-cards" target="_blank" rel="noreferrer">数据仓库 ↗</a><a href="https://github.com/Rosmontic/world-entropy-assets" target="_blank" rel="noreferrer">图片仓库 ↗</a></div>
           <div className="filter-row">{LEVELS.map((level) => <button key={level} className={libraryFilter === level ? 'active' : ''} onClick={() => setLibraryFilter(level)}>{level}</button>)}</div>
-          <div className="library-grid">{filteredCards.map((card) => <CardView key={card.id} card={card} />)}</div>
+          <div className="library-group">
+            <h3 className="library-group-title">校订牌（{filteredCards.length}）</h3>
+            <div className="library-grid">{filteredCards.map((card) => <CardView key={card.id} card={card} onShowDetail={showCardDetail} onHoverDetail={showHoverDetail} />)}</div>
+          </div>
+          <div className="library-group">
+            <h3 className="library-group-title">署名牌（{filteredSignatures.length}）</h3>
+            <div className="library-grid signature-grid">{filteredSignatures.map((signature) => <SignatureCard key={signature.id} signature={signature} onClick={() => setSignatureDetail(signature)} />)}</div>
+          </div>
         </Modal>
       )}
 
       {modal === 'rules' && (
         <Modal title="校订规则速查" eyebrow="HOW TO PLAY · v0.3" wide onClose={() => setModal(null)}>
           <div className="rules-layout">
-            <section><span className="rule-number">01</span><h3>目标</h3><p>最多 {MAX_ROUNDS} 回合。每回合高分者获得 1 胜点，同分各得 1 点；先达 5 且领先者胜，双方同达 5 后逐回合比较，第 {MAX_ROUNDS} 回合后仍平为平局。</p></section>
+            <section><span className="rule-number">01</span><h3>目标</h3><p>最多 {MAX_ROUNDS} 回合。每回合高分者获得 1 胜点，同分双方均不得分；先达 5 且领先者胜，双方同达 5 后逐回合比较，第 {MAX_ROUNDS} 回合后仍平为平局。</p></section>
             <section><span className="rule-number">02</span><h3>署名</h3><p>开局先随机先后手，再秘密选择署名并同时公开。署名进入挂载区，公开可见，不参与四维计分；未选择时自动挂载「0-序言」。</p></section>
             <section><span className="rule-number">03</span><h3>组卡</h3><p>卡组 30～40 张，同名至多 3 张；灾祸级≤12、崩坏级≤7、终末级≤3，隐秘级不限制数量。署名最多携带3张，独立于卡组且不可重复。</p></section>
             <section><span className="rule-number">04</span><h3>出牌与巡礼</h3><p>跳过当前位置后本回合仍可返回；停止出牌才放弃剩余位置。巡礼在自己的出牌阶段手动发动，1局n次、1回合1次，不占用出牌。</p></section>
@@ -666,6 +741,83 @@ function App() {
           <div className="formula-box"><span>默认计分公式</span><code>先手＝Σ 主世界 ×（3号＋5号）</code><code>后手＝Σ 主世界 ×（2号＋4号＋6号）</code></div>
           <div className="rules-dims">{DIMENSIONS.map((dim) => <span key={dim.id} style={{ '--dim-color': dim.color }}><i />{dim.name}</span>)}</div>
         </Modal>
+      )}
+
+      {stateViewOpen && (
+        <Modal title="当前状态总览" eyebrow="READ ONLY · NO ACTIONS" wide onClose={() => setStateViewOpen(false)}>
+          <div className="state-view">
+            <section>
+              <h3 className="library-group-title">场上</h3>
+              <div className="board-grid state-board">
+                {game.board.map((card, index) => (
+                  <div key={index} className={`board-slot ${card ? 'occupied' : ''}`}>
+                    <div className="slot-label"><span>{String(index + 1).padStart(2, '0')}</span><small>{index === 0 ? '主世界' : '里世界'}</small></div>
+                    {card
+                      ? <CardView card={card} compact faceUp={card.faceUp || card.owner === 'user'} activeDimensions={game.dimensions} />
+                      : <div className="empty-slot"><small>空位</small></div>}
+                  </div>
+                ))}
+              </div>
+            </section>
+            <section>
+              <h3 className="library-group-title">手牌（你 {game.hands.user.length}／8）</h3>
+              {game.hands.user.length ? (
+                <div className="library-grid">{game.hands.user.map((card) => <CardView key={card.uid} card={card} activeDimensions={game.dimensions} onShowDetail={showCardDetail} onHoverDetail={showHoverDetail} />)}</div>
+              ) : <p className="zone-empty">手牌为空。</p>}
+            </section>
+            <section>
+              <h3 className="library-group-title">你的牌库（{game.decks.user.length}）</h3>
+              {displayDeck.length ? (
+                <div className="library-grid zone-grid">{displayDeck.map((card) => <CardView key={card.uid} card={card} faceUp onShowDetail={showCardDetail} onHoverDetail={showHoverDetail} />)}</div>
+              ) : <p className="zone-empty">牌库为空。</p>}
+            </section>
+            <section>
+              <h3 className="library-group-title">你的弃牌区（{game.discards.user.length}）</h3>
+              {displayDiscard.length ? (
+                <div className="library-grid zone-grid">{displayDiscard.map((card) => <CardView key={card.uid} card={card} faceUp onShowDetail={showCardDetail} onHoverDetail={showHoverDetail} />)}</div>
+              ) : <p className="zone-empty">弃牌区为空。</p>}
+            </section>
+            <section>
+              <h3 className="library-group-title">对手区域</h3>
+              <p className="zone-hint-static">牌库 {game.decks.ai.length}／弃牌 {game.discards.ai.length}／移除 {game.exiles.ai.length + game.removedCards.ai.length}——默认无法查看内容，除非有特殊效果。</p>
+            </section>
+          </div>
+        </Modal>
+      )}
+
+      {detailCard && (
+        <Modal title={`${definition(detailCard).id}－${definition(detailCard).name}`} eyebrow="CARD DETAIL" onClose={() => setDetailCard(null)}>
+          <div className="detail-layout">
+            <CardView card={detailCard} faceUp />
+            <CardDetailContent card={detailCard} />
+          </div>
+        </Modal>
+      )}
+
+      {signatureDetail && (
+        <Modal title={`署名 ${signatureLabel(signatureDetail)}`} eyebrow="SIGNATURE DETAIL" onClose={() => setSignatureDetail(null)}>
+          <div className="detail-layout">
+            <SignatureCard signature={signatureDetail} />
+            <div className="card-detail-content">
+              <p className="card-detail-text">{signatureText(signatureDetail)}</p>
+              {signatureDetail.chargesRemaining != null && <div className="trigger-count">巡礼剩余 {signatureDetail.chargesRemaining}</div>}
+              <div className="modifier-line">挂载状态：{signatureDetail.faceUp === false ? '暗牌挂载（不生效）' : '已挂载生效'}</div>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {hoverDetail && (
+        <div
+          className="card-tooltip"
+          style={{
+            left: Math.max(12, Math.min(hoverDetail.x + 14, window.innerWidth - 292)),
+            top: Math.max(76, hoverDetail.y - 14),
+          }}
+        >
+          <strong>{definition(hoverDetail.card).id}－{definition(hoverDetail.card).name}</strong>
+          <CardDetailContent card={hoverDetail.card} />
+        </div>
       )}
     </div>
   )
